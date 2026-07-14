@@ -2204,8 +2204,8 @@ void send_netgame_descript_packet(net_addr *addr, int code)
 	int packet_size = 0;
 
 	// Get this out of the way, because we don't want to waste our time if the addr is bad.
+	Assertion(addr != nullptr, "Net address not specified!");
 	if (addr == nullptr) {
-		UNREACHABLE("Net address not specified!");
 		return;
 	}
 
@@ -4046,9 +4046,17 @@ void process_endgame_packet(ubyte * /*data*/, header *hinfo)
 		// do any special processing for being in a state other than the gameplay state
 		multi_handle_state_special();
 
+		// If end-mission fired via SEXP, enter debrief immediately (skipping warp-out).
+		// Stats have already been received via multi_broadcast_stats() which send_endgame_packet()
+		// calls before sending this packet, so scoring_level_close() will see correct kill data.
+		if (Multi_sexp_end_mission_pending) {
+			Multi_sexp_end_mission_pending = false;
+			send_debrief_event();
+		}
+
 		// make sure we're not already in the debrief state
 		if((gameseq_get_state() != GS_STATE_DEBRIEF) && (gameseq_get_state() != GS_STATE_MULTI_DOGFIGHT_DEBRIEF)){
-			multi_warpout_all_players();			
+			multi_warpout_all_players();
 		}
 	}	
 }
@@ -4498,8 +4506,8 @@ void process_player_order_packet(ubyte *data, header *hinfo)
 	// check to see if the type of order is a reinforcement call.  If so, intercept it, and
 	// then call them in.
 	if ( type == SQUAD_MSG_REINFORCEMENT ) {
-		Assert( (index >= 0) && (index < Num_reinforcements) );
-		hud_squadmsg_call_reinforcement(index, player_num);
+		Assert(Reinforcements.in_bounds(index));
+		hud_squadmsg_call_reinforcement(Reinforcements[index], player_num);
 		return;
 	}
 
@@ -6639,7 +6647,7 @@ void send_player_stats_block_packet(net_player *pl, int stats_code, net_player *
 		ADD_USHORT(static_cast<ushort>(offset));
 		ADD_USHORT(static_cast<ushort>(len));
 
-		for (idx = offset; idx < len; idx++) {
+		for (idx = offset; idx < offset + len; idx++) {
 			ADD_INT(sc->m_okKills[idx]);
 		}
 		break;
@@ -6650,7 +6658,7 @@ void send_player_stats_block_packet(net_player *pl, int stats_code, net_player *
 		ADD_USHORT(static_cast<ushort>(offset));
 		ADD_USHORT(static_cast<ushort>(len));
 
-		for (idx = offset; idx < len; idx++) {
+		for (idx = offset; idx < offset + len; idx++) {
 			ADD_INT(sc->kills[idx]);
 		}
 		break;
@@ -7697,7 +7705,7 @@ void process_reinforcement_avail( ubyte *data, header *hinfo )
 	PACKET_SET_SIZE();
 
 	// sanity check for a valid reinforcement number
-	if ( (rnum >= 0) && (rnum < Num_reinforcements) ) {
+	if (Reinforcements.in_bounds(rnum)) {
 		Reinforcements[rnum].flags |= RF_IS_AVAILABLE;
 	}
 }
@@ -7837,7 +7845,7 @@ void send_non_homing_fired_packet(ship* shipp, int banks_or_number_of_missiles_f
 
 	// We need the time elpased, so send the last frame we got from the server and how much time has happened since then.
 	int last_received_frame = multi_client_lookup_frame_idx();
-	auto time_elapsed = static_cast<ushort>(timestamp_since(multi_client_lookup_frame_timestamp()));
+	auto time_elapsed = static_cast<ushort>(Multi_Timing_Info.get_current_time() - multi_client_lookup_frame_timestamp());
 
 	ADD_INT(last_received_frame);
 	ADD_USHORT(time_elapsed);
@@ -7931,7 +7939,7 @@ void process_non_homing_fired_packet(ubyte* data, header* hinfo)
 
 	object* objp_ref = multi_get_network_object(target_ref);
 
-	if (objp_ref == nullptr || objp_ref->type != OBJ_SHIP) {
+	if ((Is_standalone && !Multi_options_g.std_rollback) || !objp_ref || (objp_ref->type != OBJ_SHIP)) {
 		// new way failed, use the old new way.
 
 		if (objp_ref != nullptr){
@@ -8775,7 +8783,7 @@ void process_flak_fired_packet(ubyte *data, header *hinfo)
 			//spawn particle effect
 			auto particleSource = particle::ParticleManager::get()->createSource(wip.muzzle_effect);
 			//This could potentially be attached to the ship, but might look weird if the spawn position of the weapon is ever interpolated away from the ship's barrel.
-			particleSource->setHost(make_unique<EffectHostVector>(pos, orient, objp->phys_info.vel));
+			particleSource->setHost(std::make_unique<EffectHostVector>(pos, orient, objp->phys_info.vel));
 			particleSource->setTriggerRadius(wp_obj.radius * radius_mult);
 			particleSource->setTriggerVelocity(vm_vec_mag_quick(&wp_obj.phys_info.vel));
 			particleSource->finishCreation();

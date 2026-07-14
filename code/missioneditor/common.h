@@ -1,6 +1,16 @@
 #pragma once
 #include "globalincs/globals.h"
 #include "mission/missionmessage.h"
+#include "ship/anchor_t.h"
+
+// Default AWACS range applied when the nebula intensity is unset or invalid
+constexpr float DEFAULT_NEBULA_RANGE = 3000.0f;
+
+// Smallest meaningful change in an orientation input field (degrees)
+constexpr float ORIENT_INPUT_THRESHOLD = 0.01f;
+
+// Normalize a degree value into the range [-180, 180]
+float normalize_degrees(float deg);
 
 // Voice acting manager
 #define INVALID_MESSAGE ((MMessage*)SIZE_MAX) // was originally SIZE_T_MAX but that wasn't available outside fred. May need more research.
@@ -24,3 +34,22 @@ extern bool Voice_group_messages;
 
 extern SCP_string Voice_script_default_string;
 extern SCP_string Voice_script_instructions_string;
+
+void time_to_mission_info_string(const std::tm* src, char* dest, size_t dest_max_len);
+
+void stuff_special_arrival_anchor_name(char* buf, int iff_index, int restrict_to_players, bool retail_format);
+
+void stuff_special_arrival_anchor_name(char* buf, int anchor_num, bool retail_format);
+
+int anchor_to_target(anchor_t anchor);
+
+anchor_t target_to_anchor(int target);
+
+void generate_weaponry_usage_list_team(int team, int* arr);
+
+void generate_weaponry_usage_list_wing(int wing_num, int* arr);
+
+// If Player_start_shipnum no longer refers to a valid player start ship, repoint it to the
+// first remaining player start in the mission (or -1 if there are none).  Call this after
+// changing a ship to or from an OBJ_START via demotion, deletion, etc.
+void ensure_valid_player_start_shipnum();

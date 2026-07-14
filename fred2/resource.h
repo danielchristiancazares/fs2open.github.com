@@ -73,12 +73,14 @@
 #define IDB_OPERATOR                    226
 #define IDB_DATA                        227
 #define IDB_ROOT                        228
+#define IDD_PROP_EDITOR                 229
 #define IDD_ADJUST_GRID                 230
 #define IDD_SHIELD_SYS                  231
 #define IDR_ASTEROID_FIELD_MENU         232
 #define IDR_CPGN_VIEW_OFF               233
 #define IDR_CPGN_VIEW_ON                234
 #define IDD_CALC_RELATIVE_COORDS        235
+#define IDR_PROP_EDIT_MENU              236
 #define IDD_INITIAL_SHIPS               238
 #define IDB_CHAINED                     239
 #define IDB_STOP                        240
@@ -135,6 +137,7 @@
 #define IDD_MUSIC_PLAYER                330
 #define IDD_VOLUMETRICS                 332
 #define IDD_EDIT_CUSTOM_STRINGS         333
+#define IDD_SUPPORT_REARM_OPTIONS       334
 #define IDC_SHIP_CLASS                  1003
 #define IDC_SHIP_WING                   1004
 #define IDC_SOUND_CLIP_NAME             1007
@@ -713,6 +716,7 @@
 #define IDC_MAIN_HALL                   1323
 #define IDC_DEBRIEFING_PERSONA          1324
 #define IDC_DISPLAY_NAME                1325
+#define IDC_WING_DISPLAY_NAME           1326
 #define IDC_DOCK1                       1327
 #define IDC_INNER_MIN_X                 1327
 #define IDC_DOCK2                       1328
@@ -1170,9 +1174,7 @@
 #define IDC_DISABLE_ETS                 1630
 #define IDC_DISABLE_ETS2                1632
 #define IDC_CLOAKED                     1632
-#define IDC_NEB2_NEAR_MULTIPLIER        1632
 #define IDC_EDIT6                       1633
-#define IDC_NEB2_FAR_MULTIPLIER         1634
 #define IDC_MISSION_LOG_TRUE            1635
 #define IDC_MISSION_LOG_FALSE           1636
 #define IDC_MISSION_LOG_STATE_CHANGE    1637
@@ -1265,6 +1267,29 @@
 #define IDC_SELECT_ASTEROID             1706
 #define IDC_SMOOTHING                   1707
 #define IDC_SPIN_SMOOTHING              1708
+#define IDC_PROP_NAME                   1709
+#define IDC_PROP_PREV                   1710
+#define IDC_PROP_NEXT                   1711
+#define IDC_PROP_FLAGS                  1712
+#define IDC_NEB2_FOG_1000M_VIS          1713
+#define IDC_NEB2_FOG_NEAR_DIST          1714
+#define IDC_NEB2_FOG_SKYBOX_CLIP        1715
+#define IDC_NEB2_FOG_CLIP               1716
+#define IDC_SUPPORT_REARM_OPTIONS       1717
+#define IDC_DISALLOW_SUPPORT_SHIPS      1718
+#define IDC_LIMIT_SUPPORT_REARM_TO_POOL 1719
+#define IDC_DISALLOW_SUPPORT_REARM      1720
+#define IDC_ALLOW_SUPPORT_REARM_PRECEDENCE 1721
+#define IDC_SUPPORT_REARM_POOL_FROM_LOADOUT 1722
+#define IDC_SUPPORT_REARM_WEAPON_LIST   1723
+#define IDC_SUPPORT_REARM_POOL_AMOUNT   1724
+#define IDC_SUPPORT_REARM_SET_AMOUNT    1725
+#define IDC_SUPPORT_REARM_SET_UNLIMITED 1726
+#define IDC_SUPPORT_REARM_SET_ZERO      1727
+#define IDC_SUPPORT_REARM_SET_ALL_AMOUNT 1728
+#define IDC_SUPPORT_REARM_SET_ALL_UNLIMITED 1729
+#define IDC_SUPPORT_REARM_SET_ALL_ZERO   1730
+#define IDC_SUPPORT_REARM_POOL_TEAM      1731
 #define IDC_SEXP_POPUP_LIST             32770
 #define ID_FILE_MISSIONNOTES            32771
 #define ID_DUPLICATE                    32774
@@ -1300,6 +1325,7 @@
 #define ID_VIEW_ELEVATIONS              32806
 #define ID_VIEW_WAYPOINTS               32807
 #define ID_VIEW_GRID                    32808
+#define ID_EDITORS_PROPS                32809
 #define ID_MIKE_GRIDCONTROL             32811
 #define ID_PROPERTIES_ONE               32812
 #define ID_PROPERTIES_TWO               32813
@@ -1445,6 +1471,14 @@
 #define ID_EDITORS_WAYPOINT             32979
 #define ID_VIEW_OUTLINES                32980
 #define ID_NEW_SHIP_TYPE                32981
+#define ID_NEW_PROP_TYPE                33104
+#define ID_STATIC_SHIP_LABEL            33105
+#define ID_STATIC_PROP_LABEL            33106
+#define ID_OUTLINE_LOD_0                33107
+#define ID_OUTLINE_LOD_1                33108
+#define ID_OUTLINE_LOD_2                33109
+#define ID_OUTLINE_LOD_3                33110
+#define ID_OUTLINE_LOD_4                33111
 #define ID_VIEW_OUTLINES_ON_SELECTED    32982
 #define ID_SHOW_STARFIELD               32983
 #define ID_ASTEROID_EDITOR              32984
@@ -1564,14 +1598,15 @@
 #define ID_INDICATOR_RIGHT              59144
 #define ID_INDICATOR_MODIFIED           59145
 
+
 // Next default values for new objects
-// 
+//
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        335
-#define _APS_NEXT_COMMAND_VALUE         33104
-#define _APS_NEXT_CONTROL_VALUE         1705
+#define _APS_NEXT_COMMAND_VALUE         33112
+#define _APS_NEXT_CONTROL_VALUE         1732
 #define _APS_NEXT_SYMED_VALUE           105
 #endif
 #endif
